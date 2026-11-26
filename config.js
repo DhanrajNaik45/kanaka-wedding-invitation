@@ -105,7 +105,7 @@ window.WEDDING = {
 
   // RSVP → Google Sheet: paste your Apps Script Web app URL here
   // (setup steps are at the top of rsvp-apps-script.gs)
-  rsvpSheetUrl: "",
+  rsvpSheetUrl: "https://script.google.com/macros/s/AKfycbwtVbVg1bcOBkzdUz7HKNV5gG3uR9TvKJvcgiT3LNDj-PJQ7gkrzzXaqi2OQZujaiiL/exec",
 
   music: true // soft background melody after opening
 };
