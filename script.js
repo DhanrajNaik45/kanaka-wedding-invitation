@@ -125,7 +125,7 @@
     return `https://calendar.google.com/calendar/render?${p}`;
   }
   const now = Date.now();
-  $("#timeline").innerHTML = C.events.map((ev) => {
+  $("#timeline").innerHTML = [...C.events].sort((a, b) => ist(a.start) - ist(b.start)).map((ev) => {
     const d = ist(ev.start);
     const past = d.getTime() + (ev.hours || 3) * 3600e3 < now;
     const sw = (ev.colors || []).map((c) => `<i style="background:${esc(c)}"></i>`).join("");
@@ -442,6 +442,10 @@
       yes ? `Guests: ${guests}` : "",
       msg ? `Wishes: ${msg}` : ""
     ].filter(Boolean).join("\n");
+    if (C.rsvpSheetUrl) {
+      const body = new URLSearchParams({ name, attending: yes ? "Yes" : "No", guests: yes ? String(guests) : "0", message: msg });
+      fetch(C.rsvpSheetUrl, { method: "POST", mode: "no-cors", body }).catch(() => {});
+    }
     if (C.rsvpWhatsApp) window.open(`https://wa.me/${C.rsvpWhatsApp}?text=${encodeURIComponent(text)}`, "_blank");
     form.hidden = true;
     $("#thanks").hidden = false;

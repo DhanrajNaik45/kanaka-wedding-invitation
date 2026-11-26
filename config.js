@@ -43,18 +43,6 @@ window.WEDDING = {
 
   events: [
     {
-      name: "Haldi",
-      theme: "haldi",
-      icon: "🌼",
-      start: "2026-12-24T10:00", // ← time to be confirmed
-      hours: 3,
-      venue: "Janekunte Taanda",
-      mapUrl: "https://www.google.com/maps/place/Janekunte+Thanda,+Janekunte,+Karnataka+583104/@15.13707,76.7994838,16z/data=!3m1!4b1!4m6!3m5!1s0x3bb76cc1b933d08d:0x843c543122bde9a8!8m2!3d15.1354283!4d76.8041703!16s%2Fg%2F1hhl96w0b",
-      note: "A splash of turmeric, laughter & sunshine.",
-      dress: "Shades of yellow",
-      colors: ["#ffd23f", "#ffb703", "#fb8500"]
-    },
-    {
       name: "Mehendi",
       theme: "mehendi",
       icon: "🌿",
@@ -65,6 +53,18 @@ window.WEDDING = {
       note: "Henna, music & beautiful stories.",
       dress: "Greens & florals",
       colors: ["#2d6a4f", "#52b788", "#b7e4c7"]
+    },
+    {
+      name: "Haldi",
+      theme: "haldi",
+      icon: "🌼",
+      start: "2026-12-24T10:00", // ← time to be confirmed
+      hours: 3,
+      venue: "Janekunte Taanda",
+      mapUrl: "https://www.google.com/maps/place/Janekunte+Thanda,+Janekunte,+Karnataka+583104/@15.13707,76.7994838,16z/data=!3m1!4b1!4m6!3m5!1s0x3bb76cc1b933d08d:0x843c543122bde9a8!8m2!3d15.1354283!4d76.8041703!16s%2Fg%2F1hhl96w0b",
+      note: "A splash of turmeric, laughter & sunshine.",
+      dress: "Shades of yellow",
+      colors: ["#ffd23f", "#ffb703", "#fb8500"]
     },
     {
       name: "Reception",
@@ -102,6 +102,10 @@ window.WEDDING = {
   // RSVP: WhatsApp number with country code, digits only (e.g. "919876543210").
   // Leave empty to only show a thank-you message.
   rsvpWhatsApp: "",
+
+  // RSVP → Google Sheet: paste your Apps Script Web app URL here
+  // (setup steps are at the top of rsvp-apps-script.gs)
+  rsvpSheetUrl: "",
 
   music: true // soft background melody after opening
 };
