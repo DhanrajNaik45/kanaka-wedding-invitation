@@ -436,7 +436,7 @@
     const yes = fd.get("attend") === "yes";
     const msg = (fd.get("message") || "").trim();
     const text = [
-      `🙏 RSVP — ${C.bride.name} & ${C.groom.name}'s Wedding`,
+      `🙏 Reply — ${C.bride.name} & ${C.groom.name}'s Wedding`,
       `Name: ${name}`,
       `Attending: ${yes ? "Yes, joyfully! 🎉" : "Sorry, can't make it"}`,
       yes ? `Guests: ${guests}` : "",

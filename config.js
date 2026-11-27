@@ -96,7 +96,7 @@ window.WEDDING = {
     { icon: "🚗", title: "Travel", text: "Free shuttle from Janekunte Taanda to the venue." },
     { icon: "🏨", title: "Stay", text: "Rooms are reserved for outstation guests. Please call us to book yours." },
     { icon: "🎁", title: "Gifts", text: "Your blessings and presence are the most precious gifts for us." },
-    { icon: "📞", title: "Contact", text: "Dhanraj Naik (Groom Brother)", phone: "9916229907" }
+    { icon: "📞", title: "Contact", text: "Dhanraj Naik (Bride's Brother)", phone: "9916229907" }
   ],
 
   // RSVP: WhatsApp number with country code, digits only (e.g. "919876543210").
