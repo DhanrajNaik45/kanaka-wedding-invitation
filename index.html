@@ -19,7 +19,7 @@
   <meta name="twitter:image" content="https://kanaka-anil-wedding-invitation.vercel.app/preview.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+SC:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+SC:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Great+Vibes&family=Baloo+Tamma+2:wght@600;700;800&family=Noto+Serif+Kannada:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body class="locked">
@@ -68,8 +68,28 @@
         <p class="tagline reveal">are tying the knot</p>
         <div class="date-pill reveal"><span data-bind="weddingDateLong"></span></div>
         <p class="hero-city reveal" data-bind="city"></p>
-        <a class="scroll-cue" href="#couple" aria-label="Scroll down"><span></span></a>
+        <a class="scroll-cue" href="#blessings" aria-label="Scroll down"><span></span></a>
       </div>
+    </section>
+
+    <!-- DIVINE 3D CARD (Tirupati art from the printed card) -->
+    <section id="blessings" class="section divine-sec">
+      <div class="sec-head reveal">
+        <span class="kicker">With divine blessings</span>
+        <h2>Sri Venkateswara</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="tilt-stage reveal">
+        <div class="tilt-card" id="tiltCard">
+          <div class="tc-base"></div>
+          <div class="tc-pop tc-ganesha"><i></i></div>
+          <div class="tc-pop tc-temple"><i></i></div>
+          <div class="tc-glare"></div>
+          <div class="tc-frame"></div>
+        </div>
+        <div class="tc-floor"></div>
+      </div>
+      <p class="tilt-hint reveal">Tilt your phone or drag the card ✨</p>
     </section>
 
     <!-- COUPLE -->
@@ -79,6 +99,14 @@
         <h2>Two Hearts, One Soul</h2>
         <div class="divider"></div>
       </div>
+      <figure class="couple-photo reveal">
+        <div class="photo-glow" aria-hidden="true"></div>
+        <div class="photo-frame">
+          <img src="images/couple.jpg" alt="Kanaka and Anil" loading="lazy" />
+        </div>
+        <span class="twinkle t1"></span><span class="twinkle t2"></span><span class="twinkle t3"></span><span class="twinkle t4"></span>
+        <figcaption><span data-bind="bride.name"></span> <i>&amp;</i> <span data-bind="groom.name"></span></figcaption>
+      </figure>
       <div class="couple-grid">
         <article class="person reveal" data-person="bride"></article>
         <div class="knot reveal" aria-hidden="true">
@@ -87,6 +115,75 @@
         <article class="person reveal" data-person="groom"></article>
       </div>
       <p class="invite-msg reveal" data-bind="message"></p>
+    </section>
+
+    <!-- WEDDING CARD (typed from the printed patrike) -->
+    <section id="patrike" class="section patrike-sec">
+      <div class="sec-head reveal">
+        <span class="kicker">Lagna Patrike</span>
+        <h2>Our Wedding Card</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="lang-toggle reveal" role="tablist" aria-label="Card language">
+        <span class="lt-pill" aria-hidden="true"></span>
+        <button type="button" class="active" data-lang="kn" role="tab" aria-selected="true">ಕನ್ನಡ</button>
+        <button type="button" data-lang="en" role="tab" aria-selected="false">English</button>
+      </div>
+      <div class="flip-wrap reveal">
+        <div class="flip" id="flip">
+
+          <!-- Kannada side -->
+          <article class="paper face kn" lang="kn">
+            <span class="pk-corner tl"></span><span class="pk-corner tr"></span><span class="pk-corner bl"></span><span class="pk-corner br"></span>
+            <p class="pk-invoc">॥ ಶ್ರೀ ಕನಕ ದುರ್ಗಾದೇವಿ ಪ್ರಸನ್ನ ॥<br />॥ ಶ್ರೀ ಮರಿಯಮ್ಮದೇವಿ ಕೃಪೆ ॥ &nbsp;॥ ಶ್ರೀ ಸೇವಾಲಾಲ್ ಪ್ರಸನ್ನ ॥</p>
+            <h3 class="pk-title">ಅಮಗೋತ್ ಕುಟುಂಬದವರ ಶುಭ ವಿವಾಹ</h3>
+            <p class="pk-body">ದಿ॥ ಶ್ರೀಮತಿ ಬಿಗಿನಿ ಬಾಯಿ ಮತ್ತು ದಿ॥ ಶ್ರೀ ಲಚ್ಮ ನಾಯ್ಕ ಇವರ ಕೃಪಾಶೀರ್ವಾದದಿಂದ ಸ್ವಸ್ತಿಶ್ರೀ ವಿಜಯಾಭ್ಯುದಯ ಶ್ರೀಮನ್ನೃಪ ಶಾಲಿವಾಹನ ಶಕೆ 1948ನೇ ಶ್ರೀ ಪರಾಭವನಾಮ ಸಂವತ್ಸರ ಮಾರ್ಗಶಿರ ಮಾಸ ಬಹುಳ ದಿನಾಂಕ 24-12-2026ನೇ ಗುರುವಾರ ಶ್ರೀ ಗುರುದೇವತಾಕಾರ್ಯ ಹಾಗೂ ಬಿದಿಗೆ ದಿನಾಂಕ 25-12-2026 ಶುಕ್ರವಾರ ಬೆಳಿಗ್ಗೆ 09:15 ರಿಂದ 10:05 ರವರೆಗೆ ಸಲ್ಲುವ ಮಕರ ಲಗ್ನದ ಶುಭಮುಹೂರ್ತದಲ್ಲಿ ಮಾಂಗಲ್ಯಧಾರಣೆ</p>
+            <p class="pk-small">ಬಳ್ಳಾರಿ ಜಿ॥ ತಾ॥ ಜಾನೆಕುಂಟೆ ತಾಂಡ ನಿವಾಸಿಗಳಾದ<br />ಶ್ರೀಮತಿ ಶಾಂತಿ ಬಾಯಿ ಮತ್ತು ಶ್ರೀ ಠಾಕೂರ್ ನಾಯ್ಕ (KSRTC) ಇವರ ಚತುರ್ಥಿ ಪುತ್ರಿ</p>
+            <p class="pk-name">ಚಿ॥ಕುಂ॥ಸೌ॥ ಕನಕ ಬಾಯಿ <sup>B.Com.</sup></p>
+            <div class="pk-rings" aria-hidden="true"></div>
+            <p class="pk-name">ಚಿ॥ ಆರ್.ಎಸ್. ಅನಿಲ್ ಕುಮಾರ್ ನಾಯ್ಕ <sup>M.B.A.</sup></p>
+            <p class="pk-small">ಗುಂತಕಲ್, ಅನಂತಪುರ, ಆಂಧ್ರಪ್ರದೇಶ ನಿವಾಸಿಗಳಾದ<br />(ಶ್ರೀಮತಿ ಸೀತಾಬಾಯಿ ಮತ್ತು ಶ್ರೀ ರಾಮಾವತ್ ಸೋಮ್ಲಾ ನಾಯ್ಕ (Retd. S.C. Railway) ಇವರ ಸುಪುತ್ರ)</p>
+            <p class="pk-body">ನಿಶ್ಚಯಿಸಿ ಇವರ ವಿವಾಹ ಮಹೋತ್ಸವವನ್ನು</p>
+            <p class="pk-venue">ಪಿ.ಎಮ್.ಆರ್. ಕನ್ವೆನ್ಷನಲ್ ಸೆಂಟರ್, ಆರ್.ಟಿ.ಸಿ. ಡಿಪೋ ಹತ್ತಿರ ಗುಂತಕಲ್</p>
+            <p class="pk-body">ಜರುಗುವಂತೆ ಗುರು ಹಿರಿಯರು ನಿಶ್ಚಯಿಸಿರುತ್ತಾರೆ. ಆದಕಾರಣ ತಾವುಗಳು ಸಕುಟುಂಬ ಸಪರಿವಾರ ಸಮೇತರಾಗಿ ಆಗಮಿಸಿ ನೂತನ ವಧು-ವರರನ್ನು ಆಶೀರ್ವದಿಸಬೇಕಾಗಿ ವಿನಂತಿಸುತ್ತೇವೆ.</p>
+            <div class="pk-trio">
+              <div><b>ಆರತಕ್ಷತೆ</b><span>24-12-2026, ಗುರುವಾರ<br />ಸಂಜೆ 07:00 ರಿಂದ</span></div>
+              <div class="mid"><i class="kalasha"></i><b>ಲಗ್ನ</b><span>ಮಕರ</span></div>
+              <div><b>ಮುಹೂರ್ತ</b><span>25-12-2026, ಶುಕ್ರವಾರ<br />ಬೆಳಿಗ್ಗೆ 09:15 ರಿಂದ<br />10:05 ರವರೆಗೆ</span></div>
+            </div>
+            <p class="pk-label">ತಮ್ಮ ಆಗಮನಾಭಿಲಾಷಿಗಳು :</p>
+            <p class="pk-host">ಶ್ರೀಮತಿ ಶಾಂತಿ ಬಾಯಿ ಮತ್ತು ಶ್ರೀ ಠಾಕೂರ್ ನಾಯ್ಕ (KSRTC)</p>
+            <p class="pk-small">ಬಳ್ಳಾರಿ ಜಿ॥ ತಾ॥ ಜಾನೆಕುಂಟೆ ತಾಂಡ<br />ಮೊ : <a href="tel:+919916229907">9916229907</a>, <a href="tel:+919483804382">9483804382</a></p>
+            <p class="pk-label">ತಮ್ಮ ಶುಭಾಗಮನ ಬಯಸುವವರು :</p>
+            <p class="pk-small last">ಅಮಗೋತ್ ಕುಟುಂಬದವರು, ಗುರು-ಹಿರಿಯರು ಹಾಗೂ ಸಮಸ್ತ ಬಂಧು ಮಿತ್ರರು</p>
+          </article>
+
+          <!-- English side -->
+          <article class="paper face en" lang="en">
+            <span class="pk-corner tl"></span><span class="pk-corner tr"></span><span class="pk-corner bl"></span><span class="pk-corner br"></span>
+            <p class="pk-invoc">|| Sri Kanaka Durgadevi Prasannah ||<br />|| Sri Mariyammadevi Krupe ||<br />|| Sri Sevalal Prasannah ||</p>
+            <h3 class="pk-host big">Smt. Shanthi Bai &amp; Sri Thakur Naik <small>(KSRTC)</small></h3>
+            <p class="pk-small">Janekunte Thanda, Ballary Tq. &amp; Dist., Karnataka</p>
+            <p class="pk-body">We solicit your gracious presence with your family on the auspicious occasion of the marriage of our daughter</p>
+            <p class="pk-name"><small>Chi. Kum. Sow.</small> Kanaka Bai <sup>B.Com.</sup></p>
+            <div class="pk-rings" aria-hidden="true"></div>
+            <p class="pk-name"><small>Chi.</small> R.S. Anil Kumar Naik <sup>M.B.A.</sup></p>
+            <p class="pk-small">(S/o. Seetha Bai &amp; Sri Ramavath Somla Naik (Retd. S.C. Railway))<br />Guntakal, Ananthapura, Andhra Pradesh</p>
+            <div class="pk-trio">
+              <div><b>Reception</b><span>24-12-2026, Thursday<br />07:00 pm onwards</span></div>
+              <div class="mid"><i class="kalasha"></i><b>Lagna</b><span>Makara</span></div>
+              <div><b>Muhurtham</b><span>25-12-2026, Friday<br />09:15 am to 10:05 am</span></div>
+            </div>
+            <p class="pk-label">Venue</p>
+            <p class="pk-venue">P.M.R. Conventional Centre</p>
+            <p class="pk-small">Near R.T.C. Depot, Guntakal</p>
+            <p class="pk-label">With best compliments from</p>
+            <p class="pk-small last">Relatives &amp; Friends</p>
+          </article>
+
+        </div>
+      </div>
+      <p class="tilt-hint reveal">Tap ಕನ್ನಡ / English to flip the card</p>
     </section>
 
     <!-- SCRATCH -->

@@ -22,10 +22,10 @@ window.WEDDING = {
   },
 
   // Main wedding moment (wedding day)
-  weddingDate: "2026-12-25T10:30",
+  weddingDate: "2026-12-25T09:15",
   heroDate: "25th December 2026",      // date shown on the main banner
   coinDay: "24 & 25",                  // day shown on the scratch coin
-  countdownDate: "2026-12-24T16:00",   // countdown runs to the reception
+  countdownDate: "2026-12-24T19:00",   // countdown runs to the reception
   city: "Guntakal, AP, India",
 
   message:
@@ -70,7 +70,7 @@ window.WEDDING = {
       name: "Reception",
       theme: "reception",
       icon: "🥂",
-      start: "2026-12-24T16:00",
+      start: "2026-12-24T19:00",
       hours: 5,
       venue: "PMR's Convention Center",
       mapUrl: "https://www.google.com/maps/place/PMR's+Convention+Center/@15.1498193,77.373388,17z/data=!3m1!4b1!4m6!3m5!1s0x3bb6e5004b9d271f:0x4a1bc252ac607e5e!8m2!3d15.1498193!4d77.3759629!16s%2Fg%2F11xgq64q1y",
@@ -82,7 +82,7 @@ window.WEDDING = {
       name: "Wedding Ceremony",
       theme: "wedding",
       icon: "🪔",
-      start: "2026-12-25T10:30",
+      start: "2026-12-25T09:15",
       hours: 3,
       venue: "PMR's Convention Center",
       mapUrl: "https://www.google.com/maps/place/PMR's+Convention+Center/@15.1498193,77.373388,17z/data=!3m1!4b1!4m6!3m5!1s0x3bb6e5004b9d271f:0x4a1bc252ac607e5e!8m2!3d15.1498193!4d77.3759629!16s%2Fg%2F11xgq64q1y",

@@ -321,6 +321,9 @@
   function openGate() {
     if (opened) return;
     opened = true;
+    if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === "function") {
+      DeviceOrientationEvent.requestPermission().then((r) => r === "granted" && Tilt.listenGyro()).catch(() => {});
+    } else Tilt.listenGyro();
     if (C.music) { Music.play(); musicBtn.classList.add("playing"); }
     gate.classList.add("opening");
     setTimeout(() => celebrate({ origin: { y: 0.5 }, particleCount: 120 }), 500);
@@ -464,4 +467,59 @@
       else { await navigator.clipboard.writeText(location.href); shareBtn.textContent = "Link copied ✓"; }
     } catch (_) { /* user cancelled */ }
   });
+
+  /* ---------------- 3D tilt card (Tirupati art) ---------------- */
+  var Tilt = (() => {
+    const card = $("#tiltCard");
+    if (!card) return { listenGyro() {} };
+    let tx = 0, ty = 0, cx = 0, cy = 0, lastInput = -1e9, raf = 0, visible = false;
+    const clamp = (v) => Math.max(-1, Math.min(1, v));
+    const input = (x, y) => { tx = clamp(x); ty = clamp(y); lastInput = performance.now(); };
+    card.addEventListener("pointermove", (e) => {
+      const r = card.getBoundingClientRect();
+      input(((e.clientX - r.left) / r.width) * 2 - 1, ((e.clientY - r.top) / r.height) * 2 - 1);
+    });
+    function onGyro(e) {
+      if (e.gamma == null) return;
+      input(e.gamma / 22, (e.beta - 45) / 22);
+    }
+    function frame(t) {
+      if (t - lastInput > 1800) { // idle: slow, gentle sway
+        tx = Math.sin(t / 1700) * 0.55;
+        ty = Math.cos(t / 2300) * 0.35;
+      }
+      cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08;
+      card.style.transform = `rotateY(${(cx * 16).toFixed(2)}deg) rotateX(${(-cy * 13).toFixed(2)}deg)`;
+      card.style.setProperty("--gx", `${(50 + cx * 45).toFixed(1)}%`);
+      card.style.setProperty("--gy", `${(40 + cy * 45).toFixed(1)}%`);
+      raf = visible ? requestAnimationFrame(frame) : 0;
+    }
+    if (!reduceMotion) {
+      new IntersectionObserver(([e]) => {
+        visible = e.isIntersecting;
+        if (visible && !raf) raf = requestAnimationFrame(frame);
+      }).observe(card);
+    }
+    return { listenGyro: () => !reduceMotion && addEventListener("deviceorientation", onGyro) };
+  })();
+
+  /* ---------------- Wedding card: Kannada / English flip ---------------- */
+  (() => {
+    const flip = $("#flip");
+    if (!flip) return;
+    const toggle = $(".lang-toggle");
+    const faces = { kn: $(".face.kn", flip), en: $(".face.en", flip) };
+    let cur = "kn";
+    const fit = () => { flip.style.height = faces[cur].offsetHeight + "px"; };
+    $$("button", toggle).forEach((b) => b.addEventListener("click", () => {
+      cur = b.dataset.lang;
+      flip.classList.toggle("show-en", cur === "en");
+      toggle.classList.toggle("en", cur === "en");
+      $$("button", toggle).forEach((x) => { x.classList.toggle("active", x === b); x.setAttribute("aria-selected", x === b); });
+      fit();
+    }));
+    addEventListener("resize", fit);
+    if (document.fonts) document.fonts.ready.then(fit);
+    fit();
+  })();
 })();
