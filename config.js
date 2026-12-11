@@ -31,7 +31,7 @@ window.WEDDING = {
   message:
     "With hearts full of joy, we invite you to bless the couple as they begin their beautiful journey together. Your presence will make our celebration complete.",
 
-  familyLine: "Awaiting your gracious presence — The Naik & Sharma Families",
+  familyLine: "Awaiting your gracious presence — The Naik Families",
   hashtag: "#KanakaWedsAnil",
 
   venue: {
@@ -107,5 +107,6 @@ window.WEDDING = {
   // (setup steps are at the top of rsvp-apps-script.gs)
   rsvpSheetUrl: "https://script.google.com/macros/s/AKfycbwtVbVg1bcOBkzdUz7HKNV5gG3uR9TvKJvcgiT3LNDj-PJQ7gkrzzXaqi2OQZujaiiL/exec",
 
+  musicYouTube: "H75aa0Bau8Q", // background song (YouTube video id), loops forever
   music: true // soft background melody after opening
 };

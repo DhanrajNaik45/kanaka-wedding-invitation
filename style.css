@@ -631,3 +631,10 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 .face.en .pk-trio b { font-family: var(--names); font-style: italic; font-size: 18px; }
 .face.en .pk-trio span { font-size: 14px; }
 .face.en .pk-label { font-style: italic; font-size: 15px; }
+
+/* hidden YouTube player used only for the background song */
+.yt-music { position: fixed; left: 0; bottom: 0; width: 2px; height: 2px; overflow: hidden; opacity: .01; pointer-events: none; z-index: -1; }
+
+/* developer credit */
+.dev-credit { position: relative; margin-top: 28px; font-family: var(--display); font-size: 10.5px; letter-spacing: .12em; color: rgba(248,222,154,.6); }
+.dev-credit a { color: inherit; text-decoration: none; }

@@ -280,12 +280,56 @@
     return { play, pause, toggle: () => (playing ? pause() : play(), playing), get playing() { return playing; } };
   })();
 
+  /* ---------------- Background song (YouTube, loops forever) ----------------
+     Falls back to the generated melody above if YouTube can't load. */
+  const BgMusic = (() => {
+    const id = C.musicYouTube;
+    let player = null, ready = false, want = false, failed = !id;
+    if (id) {
+      const host = document.createElement("div");
+      host.className = "yt-music";
+      host.innerHTML = '<div id="ytMusic"></div>';
+      document.body.appendChild(host);
+      const prev = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = () => {
+        prev && prev();
+        player = new YT.Player("ytMusic", {
+          width: 200, height: 200, videoId: id,
+          playerVars: { autoplay: 0, controls: 0, disablekb: 1, playsinline: 1, rel: 0, loop: 1, playlist: id },
+          events: {
+            onReady: () => { ready = true; player.setVolume(70); if (want) start(); },
+            onStateChange: (e) => {
+              if (e.data === YT.PlayerState.ENDED) { player.seekTo(0, true); player.playVideo(); } // loop
+              else if (e.data === YT.PlayerState.PAUSED && want && !document.hidden) player.playVideo(); // keep playing
+            },
+            onError: () => { failed = true; if (want) Music.play(); }
+          }
+        });
+      };
+      const tag = document.createElement("script");
+      tag.src = "https://www.youtube.com/iframe_api";
+      tag.onerror = () => { failed = true; if (want) Music.play(); };
+      document.head.appendChild(tag);
+      setTimeout(() => { if (!ready) { failed = true; if (want) Music.play(); } }, 8000);
+    }
+    function start() { player.unMute(); player.playVideo(); }
+    const playing = () => (failed ? Music.playing : want);
+    return {
+      play() { want = true; if (failed) Music.play(); else if (ready) start(); },
+      pause() { want = false; if (failed) Music.pause(); else if (ready) player.pauseVideo(); },
+      toggle() { playing() ? this.pause() : this.play(); return playing(); },
+      // some phones block sound until a real tap: retry on the next tap
+      nudge() { if (want && !failed && ready && player.getPlayerState() !== YT.PlayerState.PLAYING) start(); },
+      resume() { if (want) { if (failed) Music.play(); else if (ready) start(); } },
+      state: () => (failed ? "fallback" : ready ? player.getPlayerState() : "loading")
+    };
+  })();
+
+  if (location.hostname === "localhost") window.__bgMusic = BgMusic; // local testing only
   const musicBtn = $("#musicBtn");
-  musicBtn.addEventListener("click", () => musicBtn.classList.toggle("playing", Music.toggle()));
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden && Music.playing) { Music.pause(); musicBtn.dataset.resume = "1"; }
-    else if (!document.hidden && musicBtn.dataset.resume) { delete musicBtn.dataset.resume; Music.play(); }
-  });
+  musicBtn.addEventListener("click", () => musicBtn.classList.toggle("playing", BgMusic.toggle()));
+  document.addEventListener("pointerdown", () => BgMusic.nudge(), { passive: true });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) BgMusic.resume(); });
 
   /* ---------------- Scroll reveal ---------------- */
   function startReveal() {
@@ -324,7 +368,7 @@
     if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === "function") {
       DeviceOrientationEvent.requestPermission().then((r) => r === "granted" && Tilt.listenGyro()).catch(() => {});
     } else Tilt.listenGyro();
-    if (C.music) { Music.play(); musicBtn.classList.add("playing"); }
+    if (C.music) { BgMusic.play(); musicBtn.classList.add("playing"); }
     gate.classList.add("opening");
     setTimeout(() => celebrate({ origin: { y: 0.5 }, particleCount: 120 }), 500);
     setTimeout(() => { startReveal(); Petals.start(); }, 700);
