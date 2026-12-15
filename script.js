@@ -349,15 +349,14 @@
     mo.observe(mapFrame);
   }
 
-  /* ---------------- Dock active state ---------------- */
-  const dock = $("#dock");
-  const navLinks = $$("[data-nav]", dock);
-  const sio = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (e.isIntersecting) navLinks.forEach((a) => a.classList.toggle("active", a.dataset.nav === e.target.id));
-    });
-  }, { rootMargin: "-45% 0px -50% 0px" });
-  ["home", "couple", "events", "venue", "rsvp"].forEach((id) => sio.observe(document.getElementById(id)));
+  /* ---------------- Scroll hint (shown once, hides on first scroll) ---------------- */
+  const hint = $("#scrollHint");
+  function showHint() {
+    if (scrollY > 60) return;
+    hint.classList.add("show");
+    const hide = () => { if (scrollY > 60) { hint.classList.remove("show"); removeEventListener("scroll", hide); } };
+    addEventListener("scroll", hide, { passive: true });
+  }
 
   /* ---------------- Gate ---------------- */
   const gate = $("#gate");
@@ -375,7 +374,7 @@
     setTimeout(() => {
       gate.classList.add("gone");
       document.body.classList.remove("locked");
-      dock.classList.add("show");
+      showHint();
       musicBtn.hidden = false;
     }, 1700);
     setTimeout(() => gate.remove(), 2400);
@@ -512,30 +511,45 @@
     } catch (_) { /* user cancelled */ }
   });
 
-  /* ---------------- 3D tilt card (Tirupati art) ---------------- */
+  /* ---------------- 3D tilt card (Tirupati art) ----------------
+     Inputs, strongest first: phone tilt (gyro) > finger/mouse > scroll position + gentle sway.
+     Gyro is relative to how the phone is held, so even a small tilt shows. */
   var Tilt = (() => {
     const card = $("#tiltCard");
     if (!card) return { listenGyro() {} };
+    const floor = $(".tc-floor");
     let tx = 0, ty = 0, cx = 0, cy = 0, lastInput = -1e9, raf = 0, visible = false;
+    let base = null; // neutral phone position
     const clamp = (v) => Math.max(-1, Math.min(1, v));
     const input = (x, y) => { tx = clamp(x); ty = clamp(y); lastInput = performance.now(); };
-    card.addEventListener("pointermove", (e) => {
+    const fromPoint = (x, y) => {
       const r = card.getBoundingClientRect();
-      input(((e.clientX - r.left) / r.width) * 2 - 1, ((e.clientY - r.top) / r.height) * 2 - 1);
-    });
+      input(((x - r.left) / r.width) * 2 - 1, ((y - r.top) / r.height) * 2 - 1);
+    };
+    card.addEventListener("pointermove", (e) => fromPoint(e.clientX, e.clientY));
+    card.addEventListener("touchmove", (e) => { const t = e.touches[0]; t && fromPoint(t.clientX, t.clientY); }, { passive: true });
+    card.addEventListener("touchstart", (e) => { const t = e.touches[0]; t && fromPoint(t.clientX, t.clientY); }, { passive: true });
     function onGyro(e) {
-      if (e.gamma == null) return;
-      input(e.gamma / 22, (e.beta - 45) / 22);
+      if (e.gamma == null || e.beta == null) return;
+      if (!base) base = { g: e.gamma, b: e.beta };
+      // slowly follow the user's posture so "neutral" stays where they hold the phone
+      base.g += (e.gamma - base.g) * 0.004;
+      base.b += (e.beta - base.b) * 0.004;
+      input((e.gamma - base.g) / 9, (e.beta - base.b) / 9); // ~9° of phone tilt = full card tilt
     }
     function frame(t) {
-      if (t - lastInput > 1800) { // idle: slow, gentle sway
-        tx = Math.sin(t / 1700) * 0.55;
-        ty = Math.cos(t / 2300) * 0.35;
+      if (t - lastInput > 1500) {
+        // no touch/gyro: tilt with scroll position + a gentle living sway
+        const r = card.getBoundingClientRect();
+        const p = clamp(((r.top + r.height / 2) - innerHeight / 2) / (innerHeight / 2));
+        tx = Math.sin(t / 1500) * 0.6;
+        ty = p * 0.9 + Math.cos(t / 2100) * 0.25;
       }
-      cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08;
-      card.style.transform = `rotateY(${(cx * 16).toFixed(2)}deg) rotateX(${(-cy * 13).toFixed(2)}deg)`;
-      card.style.setProperty("--gx", `${(50 + cx * 45).toFixed(1)}%`);
-      card.style.setProperty("--gy", `${(40 + cy * 45).toFixed(1)}%`);
+      cx += (tx - cx) * 0.1; cy += (ty - cy) * 0.1;
+      card.style.transform = `rotateY(${(cx * 22).toFixed(2)}deg) rotateX(${(-cy * 18).toFixed(2)}deg)`;
+      card.style.setProperty("--gx", `${(50 + cx * 50).toFixed(1)}%`);
+      card.style.setProperty("--gy", `${(40 + cy * 50).toFixed(1)}%`);
+      if (floor) floor.style.transform = `translateX(${(-cx * 18).toFixed(1)}px) scaleX(${(1 - Math.abs(cx) * 0.15).toFixed(3)})`;
       raf = visible ? requestAnimationFrame(frame) : 0;
     }
     if (!reduceMotion) {
@@ -544,7 +558,15 @@
         if (visible && !raf) raf = requestAnimationFrame(frame);
       }).observe(card);
     }
-    return { listenGyro: () => !reduceMotion && addEventListener("deviceorientation", onGyro) };
+    let listening = false;
+    const listenGyro = () => {
+      if (reduceMotion || listening) return;
+      listening = true;
+      addEventListener("deviceorientation", onGyro);
+    };
+    // Android and others: no permission needed, start right away
+    if (!(window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === "function")) listenGyro();
+    return { listenGyro };
   })();
 
   /* ---------------- Wedding card: Kannada / English flip ---------------- */

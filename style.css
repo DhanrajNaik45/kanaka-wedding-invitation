@@ -487,19 +487,19 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 .tilt-card {
   position: relative; width: 100%; aspect-ratio: 1040 / 1458;
   transform-style: preserve-3d; will-change: transform;
-  border-radius: 14px;
+  border-radius: 14px; touch-action: pan-y;
 }
 .tc-base, .tc-pop i { position: absolute; inset: 0; background: url("images/tirupati-card.jpg") center / 100% 100% no-repeat; border-radius: 14px; }
 .tc-base { box-shadow: 0 30px 60px rgba(11,60,58,.35), 0 8px 18px rgba(0,0,0,.18); }
 /* raised die-cut layers: translateZ + matching scale keeps them aligned at rest */
-.tc-pop { position: absolute; inset: 0; pointer-events: none; filter: drop-shadow(0 10px 12px rgba(0,0,0,.35)); }
+.tc-pop { position: absolute; inset: 0; pointer-events: none; filter: drop-shadow(0 14px 14px rgba(0,0,0,.4)); }
 .tc-pop i { border-radius: 0; }
-.tc-ganesha { transform: translateZ(46px) scale(.9489); }
+.tc-ganesha { transform: translateZ(72px) scale(.92); }
 .tc-ganesha i { clip-path: ellipse(20.5% 14.6% at 50.4% 31.4%); }
-.tc-temple { transform: translateZ(30px) scale(.9667); }
+.tc-temple { transform: translateZ(48px) scale(.9467); }
 .tc-temple i { clip-path: inset(57% 25.2% 13.2% 26.8% round 46% 46% 6px 6px); }
 .tc-glare {
-  position: absolute; inset: 0; border-radius: 14px; pointer-events: none; transform: translateZ(60px) scale(.9333);
+  position: absolute; inset: 0; border-radius: 14px; pointer-events: none; transform: translateZ(90px) scale(.9);
   background: radial-gradient(circle at var(--gx, 30%) var(--gy, 20%), rgba(255,255,255,.55), rgba(255,255,255,0) 45%);
   mix-blend-mode: soft-light;
 }
@@ -638,3 +638,16 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 /* developer credit */
 .dev-credit { position: relative; margin-top: 28px; font-family: var(--display); font-size: 10.5px; letter-spacing: .12em; color: rgba(248,222,154,.6); }
 .dev-credit a { color: inherit; text-decoration: none; }
+
+/* minimal scroll hint */
+.scroll-hint { position: fixed; z-index: 65; left: 50%; bottom: max(26px, env(safe-area-inset-bottom));
+  display: flex; flex-direction: column; align-items: center; gap: 6px; pointer-events: none;
+  transform: translate(-50%, 14px); opacity: 0; transition: opacity .6s ease, transform .6s ease; }
+.scroll-hint.show { opacity: 1; transform: translate(-50%, 0); }
+.sh-arrow { width: 14px; height: 14px; border-left: 2px solid var(--gold-l); border-top: 2px solid var(--gold-l);
+  transform: rotate(45deg); animation: shUp 1.6s ease-in-out infinite; filter: drop-shadow(0 2px 3px rgba(0,0,0,.4)); }
+.sh-text { font-family: var(--display); font-size: 10px; letter-spacing: .3em; text-transform: uppercase; color: var(--gold-l);
+  text-shadow: 0 1px 4px rgba(0,0,0,.5); padding-left: .3em; }
+@keyframes shUp { 0% { transform: translateY(8px) rotate(45deg); opacity: 0; } 40% { opacity: 1; } 100% { transform: translateY(-6px) rotate(45deg); opacity: 0; } }
+
+.scroll-cue { display: none; } /* replaced by the minimal scroll hint */
